@@ -1,0 +1,82 @@
+<!doctype html>
+
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title>Login · Iago System ACSN</title>
+    <link href="../assets/logos/logo-acsn.png" rel="icon" />
+    <link href="../css/base.css" rel="stylesheet" />
+    <link href="../css/formularios.css" rel="stylesheet" />
+  </head>
+  <body data-visao="publico">
+    <header class="topo">
+      <a class="marca" href="../">
+        <img
+          alt="ACSN"
+          class="marca-emblema"
+          src="../assets/logos/logo-acsn.png"
+        />
+        <span>
+          <span class="marca-nome">
+            <img
+              alt="IAGO"
+              class="marca-iago"
+              src="../assets/logos/IAGO_.png"
+            />
+            <span>SYSTEM</span>
+          </span>
+          <small>ACSN · SKATE CONTEST</small>
+        </span>
+      </a>
+      <div class="conta" id="conta">
+        <a class="botao-entrar" href="../login/">Entrar</a>
+      </div>
+      <button aria-controls="menu" aria-expanded="false" id="menu-toggle">
+        Menu
+      </button>
+    </header>
+    <div class="estrutura">
+      <nav aria-label="Navegação principal" id="menu">
+        <p class="eyebrow">Área master</p>
+        <a href="../">Ranking</a
+        ><a href="../skatistas/">Cadastro de skatistas</a
+        ><a href="../admin/usuarios/">Administração de usuários</a>
+      </nav>
+      <main>
+        <header class="pagina">
+          <div>
+            <p class="eyebrow">Acesso à equipe</p>
+            <h1>Entre para fazer acontecer.</h1>
+            <p class="suave">Use a conta fornecida pelo master.</p>
+          </div>
+        </header>
+        <section class="painel formulario">
+          <h2>Entrar</h2>
+          <form id="login">
+            <div class="campos">
+              <label
+                >Login<input
+                  autocomplete="username"
+                  id="login-nome"
+                  maxlength="60"
+                  required="" /></label
+              ><label
+                >Senha<input
+                  autocomplete="current-password"
+                  id="login-senha"
+                  maxlength="128"
+                  required=""
+                  type="password"
+              /></label>
+            </div>
+            <button class="primario" id="entrar">Entrar</button>
+          </form>
+          <p class="feedback" id="feedback" role="status"></p>
+        </section>
+      </main>
+    </div>
+    <script src="../js/menu.js" type="module"></script>
+    <script src="../js/pages/login.js" type="module"></script>
+  </body>
+</html>
