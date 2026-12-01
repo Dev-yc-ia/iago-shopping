@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Relatório do primeiro encontro{% endblock %}
+{% macro facts(title, compact=false) %}
+<section class="facts">
+  <h2>{{ title }}</h2>
+  {% for label, value in report.relatado[title] %}
+  <p class="fact"><strong>{{ label }}</strong> · {{ value | truncate(240, true) if compact else value }}</p>
+  {% endfor %}
+</section>
+{% endmacro %}
+{% block content %}
+<h1>Primeiro encontro</h1>
+<p class="lead">{{ report.nome }}</p>
+<p class="meta">Relato do aluno · Catálogo {{ report.catalogo }}</p>
+<div class="overview">
+  {{ facts("Objetivo informado", true) }}
+  {{ facts("Rotina e barreiras", true) }}
+</div>
+{% if report.editor.sugestoes %}
+<section>
+  <h2>Pontos para conversar</h2>
+  <p class="meta">Sugestões das regras de apoio à revisão profissional</p>
+  {% set items = report.analise.pontos_a_confirmar + report.analise.plano_inicial %}
+  {% if items %}
+  <ul>{% for item in items %}<li>{{ item.texto }}</li>{% endfor %}</ul>
+  {% else %}<p>Confirme no encontro o que o aluno deseja priorizar.</p>{% endif %}
+</section>
+{% endif %}
+<section>
+  <h2>Proposta inicial</h2>
+  <p class="meta">Registro profissional</p>
+  <p class="long">{{ report.editor.proposta or "A preencher pelo profissional." }}</p>
+</section>
+{% if report.editor.justificativa %}
+<section><h2>Justificativa</h2><p class="long">{{ report.editor.justificativa }}</p></section>
+{% endif %}
+{% if report.editor.passos %}
+<section><h2>Próximos passos</h2><p class="long">{{ report.editor.passos }}</p></section>
+{% endif %}
+{{ facts("Histórico relevante") }}
+{% endblock %}
+

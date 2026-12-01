@@ -1,0 +1,109 @@
+{% extends "private.html" %}
+{% set editable = not row or row.status == 'rascunho' and row.revisao == history[0].revisao %}
+{% macro field(key, label, type="text", numeric=false) %}
+<label>{{ label }}
+  <input type="{{ type }}" name="{{ key }}" value="{{ values.get(key) if values.get(key) is not none else '' }}"
+    {% if numeric %}inputmode="decimal" maxlength="13"{% elif type == "text" %}maxlength="150"{% endif %}
+    {% if type == "date" %}min="1900-01-01" max="{{ today }}"{% endif %}
+    {% if errors.get(key) %}aria-invalid="true" aria-describedby="{{ key }}-error"{% endif %}>
+  {% if errors.get(key) %}<span class="field-error" id="{{ key }}-error">{{ errors[key] }}</span>{% endif %}
+</label>
+{% endmacro %}
+{% macro unit(key,label) %}
+<label>{{ label }} <select name="{{ key }}">
+  <option value="">Selecione</option>
+  {% for option in catalog.UNITS[key] %}
+  <option{% if values.get(key) == option %} selected{% endif %}>{{ option }}</option>
+  {% endfor %}
+</select>{% if errors.get(key) %}<span class="field-error">{{ errors[key] }}</span>{% endif %}</label>
+{% endmacro %}
+{% macro measures(group) %}
+{% for id,label,unit,side,method in catalog.FIELDS[group] %}
+{% if group == 'bio' %}<div class="assessment-metric">{% endif %}
+{{ field(id, label ~ (' (' ~ side ~ ')' if side else '') ~ (' · ' ~ unit if unit else ''), numeric=true) }}
+{% if group == 'bio' %}
+{% if suggestions.get(id) %}<p class="bio-suggestion">Sugestão do PDF: {{ suggestions[id] }} {{ unit }}
+  {% if editable %}<button type="button" class="secondary" data-suggest="{{ id }}" data-value="{{ suggestions[id] }}">Usar sugestão</button>{% endif %}</p>{% endif %}
+<label>Origem · {{ label }} <select name="{{ id }}_origem">
+  <option value="manual">Manual</option>
+  <option value="laudo"{% if values.get(id ~ '_origem') == 'laudo' %} selected{% endif %}>Laudo conferido</option>
+</select></label></div>
+{% endif %}
+{% endfor %}
+{% endmacro %}
+{% macro test_row(index) %}
+<div class="assessment-step" data-test-row>
+  {{ field('linha_' ~ index ~ '_minuto', 'Minuto', numeric=true) }}
+  {{ field('linha_' ~ index ~ '_velocidade', 'Velocidade', numeric=true) }}
+  {{ field('linha_' ~ index ~ '_fc', 'FC · bpm (opcional)', numeric=true) }}
+  {% if editable %}<button type="button" class="secondary" data-remove-row>Remover linha</button>{% endif %}
+</div>
+{% endmacro %}
+{% block content %}
+<main class="shell inner report-workspace">
+  <a href="/acompanhamento?aluno={{ aluno }}">Voltar ao histórico</a>
+  <h1>{{ 'Avaliação' if row else 'Nova avaliação' }}</h1>
+  {% if row %}<p>{{ row.status | capitalize }} · Revisão {{ row.revisao }} · Autor {{ row.autor }}</p>{% endif %}
+  {% if errors.form %}<p class="error" role="alert">{{ errors.form }}</p>{% endif %}
+  <form class="report-fields" method="post" enctype="multipart/form-data" action="/acompanhamento/{{ aluno }}/{{ key }}" id="assessment-form">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="revisao" value="{{ revision }}">
+    <fieldset class="assessment-frame"{% if not editable %} disabled{% endif %}>
+      {{ field('data', 'Data da avaliação', 'date') }}
+      <section class="report-block"><h2>Dobras cutâneas</h2>
+        <div class="assessment-grid">{{ field('dobras_metodo', 'Método de medição') }}{{ measures('dobras') }}</div>
+      </section>
+      <section class="report-block"><h2>Perimetria</h2>
+        <div class="assessment-grid">{{ field('perimetria_metodo', 'Método de medição (opcional)') }}{{ measures('perimetria') }}</div>
+      </section>
+      <section class="report-block"><h2>Teste progressivo</h2>
+        <div class="assessment-grid">
+          {{ field('teste_data', 'Data do teste', 'date') }}{{ field('protocolo', 'Protocolo') }}
+          {{ field('teste_idade', 'Idade no teste · anos', numeric=true) }}{{ measures('teste') }}
+          {{ unit('vo2_unidade', 'Unidade do VO₂') }}{{ field('vo2_metodo', 'Método do VO₂') }}
+          {{ unit('velocidade_unidade', 'Unidade da velocidade em todas as linhas') }}
+        </div>
+        <div id="test-rows">{% for i in range(catalog.MAX_STEPS) %}
+          {% if values.get('linha_' ~ i ~ '_minuto') is not none or values.get('linha_' ~ i ~ '_velocidade') is not none or values.get('linha_' ~ i ~ '_fc') is not none or i == 0 and editable %}
+          {{ test_row(i) }}
+          {% endif %}
+        {% endfor %}</div>
+        {% if editable %}<button type="button" class="secondary" id="add-test-row">Adicionar linha</button>
+        <template id="test-row-template">{{ test_row('INDEX') }}</template>{% endif %}
+      </section>
+      <section class="report-block"><h2>Bioimpedância</h2>
+        {% if editable %}
+        <label>Laudo original · PDF de até 5 MiB <input name="laudo" type="file" accept="application/pdf,.pdf"></label>
+        {% if errors.laudo %}<p class="error" role="alert">{{ errors.laudo }}</p>{% endif %}
+        <button class="secondary" name="acao" value="extract">Salvar rascunho e extrair sugestões</button>
+        {% endif %}
+        {% if message %}<p>{{ message }}</p>{% endif %}
+        <div class="assessment-bio{% if row and row.anexo %} has-attachment{% endif %}">
+          {% if row and row.anexo %}
+          {% set pdf = '/acompanhamento/' ~ aluno ~ '/' ~ key ~ '/' ~ row.revisao ~ '/laudo' %}
+          <div>
+            <img class="assessment-preview" alt="Primeira página do laudo original" src="{{ pdf }}?visualizar=true">
+            <a href="{{ pdf }}">Baixar laudo original</a>
+          </div>
+          {% endif %}
+          <div class="assessment-grid">{{ field('bio_data', 'Data da bioimpedância', 'date') }}
+            {{ field('bio_metodo', 'Método ou aparelho') }}{{ measures('bio') }}
+          </div>
+        </div>
+      </section>
+      {% if editable %}<div class="report-buttons">
+        <button class="secondary" name="acao" value="save">Salvar rascunho</button>
+        <button class="primary" name="acao" value="confirm">Confirmar avaliação</button>
+      </div>{% endif %}
+    </fieldset>
+  </form>
+  {% if history %}<section class="report-block"><h2>Revisões</h2><ul>
+    {% for item in history %}
+    <li><a href="?revisao={{ item.revisao }}">Revisão {{ item.revisao }}</a> · {{ item.status | capitalize }}
+      · <time datetime="{{ item.registrada_em.isoformat() }}">{{ item.registrada_em.strftime('%d/%m/%Y %H:%M %Z') }}</time></li>
+    {% endfor %}
+  </ul></section>{% endif %}
+</main>
+{% if editable %}<script type="module" src="/static/assessment.js"></script>{% endif %}
+{% endblock %}
+

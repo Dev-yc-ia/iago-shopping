@@ -1,31 +1,17 @@
-# Ambiente
+antigos/
 .env
 .env.*
 !.env.example
-
-# Python
-.venv/
-venv/
+.streamlit/secrets.toml
 __pycache__/
 *.py[cod]
 .pytest_cache/
-.mypy_cache/
-.ruff_cache/
+.venv/
+.venv-web/
+venv/
+work/
+*.log
 
-# Build
-dist/
-build/
-
-# Node
-node_modules/
-
-# IDE
-.vscode/
-.idea/
-
-# Sistema
-.DS_Store
-Thumbs.db
-
-# Testes locais
-antigo/
+.streamlit/secrets*.toml
+!.streamlit/secrets.example.toml
+.coverage

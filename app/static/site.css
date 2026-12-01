@@ -1,0 +1,148 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:root {
+  color-scheme: dark;
+  --background: #151716;
+  --panel: #202321;
+  --ink: #f4f5f1;
+  --muted: #c6cbc4;
+  --line: #444a44;
+  --accent: #c8f265;
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+body { margin: 0; color: var(--ink); background: var(--background); min-height: 100vh; }
+.shell { width: min(100% - 3rem, 1200px); margin-inline: auto; }
+.site-header { display: flex; align-items: center; justify-content: space-between; min-height: 104px; gap: 1rem; }
+.brand { display: block; flex: 0 1 auto; min-width: 0; }
+.brand img { display: block; width: clamp(210px, 23vw, 294px); max-width: 100%; height: auto; }
+a { color: var(--accent); }
+.header-link { flex: none; color: var(--ink); text-underline-offset: .3em; white-space: nowrap; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.home main { position: relative; isolation: isolate; }
+.progress { position: relative; z-index: 1; border-block: 1px solid var(--line); }
+.progress ol { display: grid; grid-template-columns: repeat(5, 1fr); list-style: none; padding: 0; margin: 0; }
+.progress li { min-width: 0; }
+.progress button {
+  display: flex; align-items: center; gap: .6rem; width: 100%; min-height: 63px;
+  padding: .7rem .5rem; border: 0; background: #151716; color: var(--muted); text-align: left;
+}
+.progress button[aria-current] { color: var(--accent); box-shadow: inset 0 -2px var(--accent); }
+.progress button:disabled { cursor: default; }
+.step-number { display: grid; place-items: center; border: 1px solid currentColor; border-radius: 50%; width: 1.6rem; height: 1.6rem; flex: none; }
+.hero-photo {
+  position: absolute; z-index: -1; inset: 65px 0 0 24%;
+  background: linear-gradient(90deg, var(--background), transparent 48%),
+    url("/marca/fundo_tela_thiago.png") 83% center / cover no-repeat;
+}
+.hero-content { min-height: 610px; padding: clamp(3rem, 8vw, 7rem) 0 3rem; max-width: 29rem; }
+h1 { font-size: clamp(2.1rem, 6vw, 4rem); line-height: 1.03; letter-spacing: -.045em; margin: 0 0 1rem; }
+h1 em { font-style: normal; color: var(--accent); }
+p { color: var(--muted); }
+.entry-card { background: var(--panel); border: 1px solid var(--line); border-radius: .8rem; padding: 1.25rem; margin-top: 2rem; max-width: 24rem; }
+.entry-card p { margin-top: 0; }
+.primary { border: 0; border-radius: .45rem; padding: .7rem 1rem; font-weight: 700; background: var(--accent); color: #142005; }
+.primary span { margin-left: .5rem; }
+.inner { border-top: 1px solid var(--line); padding-block: 3rem; }
+.panel { max-width: 28rem; margin: 0 auto; padding: clamp(1rem, 5vw, 2rem); background: var(--panel); border: 1px solid var(--line); border-radius: .8rem; }
+.panel h1 { font-size: clamp(2rem, 5vw, 2.7rem); }
+.panel form { display: grid; gap: 1rem; margin-block: 1.6rem; }
+.panel input:not([type=hidden]) { display: block; width: 100%; margin-top: .35rem; padding: .65rem; color: var(--ink); background: var(--background); border: 1px solid var(--line); border-radius: .4rem; }
+.error { color: #ffb8b3; }
+.private-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .5rem 1rem; }
+.private-nav a, .private-nav button { color: var(--ink); }
+.private-nav [aria-current] { color: var(--accent); }
+.private-nav button { border: 1px solid var(--line); background: transparent; border-radius: .4rem; padding: .35rem .6rem; }
+.intake-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 2rem; align-items: start; padding: 2rem 0 4rem; }
+.intake-portrait { position: sticky; top: 2rem; min-height: 24rem; border-radius: .8rem;
+  background: linear-gradient(0deg, var(--background), transparent 32%),
+    url("/marca/fundo_tela_thiago.png") right top / cover no-repeat; }
+.intake-panel { background: var(--panel); border: 1px solid var(--line); border-radius: .8rem; padding: clamp(1rem, 4vw, 2rem); }
+.intake-panel h2 { margin: 0 0 1rem; line-height: 1.15; font-size: clamp(1.55rem, 4vw, 2.25rem); }
+.intake-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1rem; }
+.intake-field label { display: block; margin-bottom: .35rem; }
+.intake-field input, .intake-field select, .intake-field textarea {
+  width: 100%; min-height: 44px; padding: .6rem .7rem; border: 1px solid var(--line);
+  border-radius: .45rem; background: var(--background); color: var(--ink); font: inherit;
+}
+.intake-field textarea { resize: vertical; }
+.kind-textarea { grid-column: 1 / -1; }
+.intake-field small { color: var(--muted); display: block; margin-top: .25rem; }
+.required { color: var(--accent); }
+.field-error, .request-error { color: #ffb8b3; }
+.field-error { display: block; margin-top: .3rem; }
+[aria-invalid="true"] { outline: 1px solid #ffb8b3; }
+#intake-exams { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1rem; }
+#intake-exams summary { cursor: pointer; color: var(--accent); }
+#intake-exams .intake-fields { margin-top: 1rem; }
+.intake-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; margin-top: 1.6rem; }
+.intake-actions button { min-height: 44px; }
+.intake-actions button:disabled { opacity: .65; cursor: wait; }
+.secondary { color: var(--ink); border: 1px solid var(--line); background: transparent; border-radius: .45rem; padding: .55rem .8rem; }
+.review-group { padding-block: 1rem; border-top: 1px solid var(--line); }
+.review-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .75rem; }
+.review-tabs button { min-height: 44px; padding: .45rem .65rem; color: var(--ink); background: var(--background); border: 1px solid var(--line); border-radius: .45rem; }
+.review-tabs [aria-selected="true"] { color: var(--accent); border-color: var(--accent); }
+.review-response-list { max-height: min(42vh, 25rem); overflow-y: auto; padding-inline: .15rem .6rem; scrollbar-gutter: stable; }
+.review-group header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.review-group h3, .intake-notice h3 { margin: 0; }
+.review-group dd { margin: .1rem 0 .6rem; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--muted); }
+.review-group dt { font-weight: 600; }
+.intake-notice, .review-warnings { padding: 1rem; background: var(--background); border-radius: .45rem; }
+.review-warnings { margin-bottom: 1rem; }
+.notice-check { display: flex; gap: .6rem; align-items: baseline; }
+.notice-check input { accent-color: var(--accent); }
+.intake-confirmed { max-width: 37rem; margin: 2rem auto; }
+.receipts { overflow-x: auto; }
+.receipts table { width: 100%; border-collapse: collapse; }
+.receipts th, .receipts td { text-align: left; border-bottom: 1px solid var(--line); padding: .75rem .5rem; }
+.receipts time { white-space: nowrap; }
+.report-workspace { max-width: 880px; }
+.report-workspace h1 { margin-top: 1rem; }
+.report-block { margin-block: 1.4rem; padding: clamp(1rem, 4vw, 1.75rem); border: 1px solid var(--line); border-radius: .75rem; background: var(--panel); }
+.report-block h2 { margin-top: 0; }
+.report-block summary { cursor: pointer; color: var(--accent); }
+.report-inline, .report-buttons { display: flex; flex-wrap: wrap; align-items: end; gap: .7rem; margin-block: .75rem; }
+.report-inline label { flex: 1 1 15rem; max-width: 34rem; }
+.report-fields, .student-options { display: grid; gap: 1rem; }
+.student-options { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.report-fields button { justify-self: start; }
+.report-fields textarea, .report-fields select, .report-fields input:not([type=checkbox]),
+.report-inline input {
+  display: block; width: 100%; min-height: 42px; margin-top: .3rem; padding: .6rem;
+  color: var(--ink); background: var(--background); border: 1px solid var(--line);
+  border-radius: .4rem; font: inherit;
+}
+.report-inline select { display: block; width: 100%; min-height: 42px; margin-top: .3rem; padding: .6rem; color: var(--ink); background: var(--background); border: 1px solid var(--line); border-radius: .4rem; font: inherit; }
+.assessment-link { display: inline-block; text-decoration: none; }
+.assessment-frame { min-inline-size: 0; border: 0; padding: 0; margin: 0; }
+.assessment-grid, .assessment-step, .assessment-bio { display: grid; gap: .85rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.assessment-step { align-items: end; padding-block: .85rem; border-bottom: 1px solid var(--line); }
+.assessment-bio.has-attachment { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 1rem; }
+.assessment-preview { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.assessment-metric { display: grid; gap: .45rem; align-content: start; }
+.bio-suggestion { margin-block: .2rem; }
+#add-test-row { margin-top: 1rem; }
+@media (max-width: 600px) {
+  .assessment-bio.has-attachment, .assessment-step { grid-template-columns: minmax(0, 1fr); }
+}
+.report-fields textarea { resize: vertical; }
+.report-fields input[type=checkbox] { accent-color: var(--accent); }
+.approve-controls { display: grid; gap: .8rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.report-facts dt { font-weight: 600; }
+.report-facts dd { margin: 0 0 .5rem; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 660px) {
+  .shell { width: calc(100% - 2rem); }
+  .brand img { width: clamp(150px, 48vw, 215px); }
+  .site-header { min-height: 78px; gap: .65rem; }
+  .header-link { font-size: .875rem; }
+  .intake-layout, .intake-fields { grid-template-columns: minmax(0, 1fr); }
+  .intake-portrait { display: none; }
+  .progress button { flex-direction: column; justify-content: flex-start; text-align: center; font-size: .69rem; line-height: 1.15; min-height: 75px; }
+  .step-number { width: 1.35rem; height: 1.35rem; }
+  .hero-photo { inset: auto 0; position: relative; height: clamp(180px, 55vw, 290px); background:
+    linear-gradient(0deg, var(--background), transparent 48%),
+    url("/marca/fundo_tela_thiago.png") right 42% / auto 110% no-repeat; }
+  .hero-content { min-height: auto; padding-top: 0; }
+}

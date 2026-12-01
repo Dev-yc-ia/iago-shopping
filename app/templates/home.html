@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block body_class %}home{% endblock %}
+{% block content %}
+<main class="shell">
+  <nav class="progress" aria-label="Etapas da anamnese">
+    <ol>
+    {% for step in steps %}
+      <li><button type="button" data-step="{{ loop.index0 }}" disabled{% if loop.first %} aria-current="step"{% endif %}>
+        <span class="step-number" aria-hidden="true">{{ loop.index }}</span><span>{{ step }}</span>
+      </button></li>
+    {% endfor %}
+    </ol>
+  </nav>
+  <div id="intake-entry">
+    <div class="hero-photo" aria-hidden="true"></div>
+    <section class="hero-content" aria-labelledby="hero-title">
+      <h1 id="hero-title">Anamnese<br><em>pessoal</em></h1>
+      <p>Conte um pouco sobre você, sua rotina e o que deseja alcançar com o treino.</p>
+      <div class="entry-card">
+        <p>Preencha as cinco etapas e revise suas respostas antes de enviar.</p>
+        <button class="primary" id="intake-start" type="button" hidden>Iniciar anamnese <span aria-hidden="true">→</span></button>
+        <noscript><p>Ative o JavaScript para preencher a anamnese.</p></noscript>
+      </div>
+    </section>
+  </div>
+  {% include "intake.html" %}
+</main>
+<script src="/static/intake.js" type="module"></script>
+{% endblock %}
+

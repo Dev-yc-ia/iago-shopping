@@ -1,0 +1,20 @@
+@page { size: A4; margin: 13mm 15mm 19mm; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 10.5pt/1.45 Arial, sans-serif; color: #222b25; }
+.masthead { background: #191d1a; color: white; border-bottom: 2mm solid #88af46;
+  padding: 4mm 5mm; display: flex; align-items: center; justify-content: space-between; }
+.masthead img { width: 69mm; height: auto; display: block; }
+.badge { padding: 1mm 2mm; border: 1px solid #c7e89f; color: #d3efa7; font-size: 9pt; font-weight: bold; }
+h1 { font-size: 26pt; letter-spacing: -.5pt; margin: 6mm 0 0; line-height: 1.08; }
+.lead { font-size: 14pt; font-weight: bold; margin: 1mm 0 2mm; overflow-wrap: anywhere; }
+.meta { font-size: 9pt; color: #4d6252; margin: 0 0 2mm; }
+h2 { color: #254b33; margin: 0 0 2mm; font-size: 13pt; break-after: avoid; }
+section { margin-top: 4mm; padding-top: 3mm; border-top: 1px solid #cbd5c9; }
+.overview { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; break-inside: avoid; }
+.overview section { background: #f1f5ee; padding: 3mm; border: 0; min-width: 0; }
+p { margin: 0 0 2mm; orphans: 2; widows: 2; overflow-wrap: anywhere; }
+.fact { margin-bottom: 1mm; }
+ul { margin: 0; padding-left: 5mm; }
+li { margin-bottom: 1mm; }
+.long { white-space: pre-wrap; overflow-wrap: anywhere; }
+

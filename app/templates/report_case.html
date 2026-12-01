@@ -1,0 +1,92 @@
+{% extends "private.html" %}
+{% block content %}
+<main class="shell inner report-workspace">
+  <a href="/relatorios">Voltar à fila</a>
+  <h1>Primeiro encontro</h1>
+  <p><strong>{{ case.nome }}</strong> · {{ {"recebida": "Recebida", "em_revisao": "Em revisão", "aprovada": "Aprovada"}[case.status] }}</p>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  {% if revision != case.revisao %}
+    <p class="error">Este formulário conserva sua edição anterior. Abra a <a href="/relatorios/{{ ficha }}" target="_blank" rel="noopener">revisão atual</a> para compará-las antes de editar.</p>
+  {% endif %}
+
+  <section class="report-block">
+    <h2>Aluno vinculado</h2>
+    {% if case.aluno_nome %}<p>{{ case.aluno_nome }}</p>{% endif %}
+    <form method="post" action="/relatorios/{{ ficha }}/buscar-aluno" class="report-inline">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label>Buscar aluno <input name="aluno" maxlength="150" value="{{ student_query }}"></label>
+      <button class="secondary">Buscar</button>
+    </form>
+    <div class="student-options">
+      <form method="post" action="/relatorios/{{ ficha }}/aluno" class="report-fields">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="revisao" value="{{ case.revisao }}">
+        <label>Aluno cadastrado
+          <select name="aluno" required>
+            <option value="">Selecione</option>
+            {% for student in students %}
+            <option value="{{ student.id }}"{% if student.id == case.aluno_id %} selected{% endif %}>{{ student.nome }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <button class="secondary">Vincular aluno</button>
+      </form>
+      <form method="post" action="/relatorios/{{ ficha }}/aluno" class="report-fields">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="revisao" value="{{ case.revisao }}">
+        <label>Nome do novo aluno <input name="novo_nome" maxlength="300" required></label>
+        <button class="secondary">Cadastrar e vincular</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="report-block">
+    <h2>Relato do aluno</h2>
+    {% for title, rows in snapshot.relatado.items() %}
+    <h3>{{ title }}</h3>
+    <dl class="report-facts">
+      {% for label, value in rows %}<dt>{{ label }}</dt><dd>{{ value }}</dd>{% endfor %}
+    </dl>
+    {% endfor %}
+    <details>
+      <summary>Consultar ficha original · Catálogo {{ case.catalogo_versao }} · Aviso {{ case.aviso_versao }}</summary>
+      <dl class="report-facts">
+        {% for key, value in case.respostas.items() %}
+          <dt>{{ questions[key].label if key in questions else key }}</dt>
+          <dd>{{ display_value(value, questions[key]) if key in questions else value }}</dd>
+        {% endfor %}
+      </dl>
+    </details>
+  </section>
+
+  {% if editor.sugestoes %}
+  <section class="report-block">
+    <h2>Sugestões das regras</h2>
+    {% for item in snapshot.analise.resumo %}<p>{{ item.texto }}</p>{% endfor %}
+    <ul>
+      {% for item in snapshot.analise.pontos_a_confirmar + snapshot.analise.plano_inicial %}
+      <li>{{ item.texto }}</li>
+      {% else %}<li>Converse sobre o que o aluno deseja priorizar.</li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <section class="report-block">
+    <h2>Registro profissional</h2>
+    {% include "report_editor.html" %}
+  </section>
+
+  <section class="report-block" id="versoes">
+    <h2>Versões aprovadas</h2>
+    {% if versions %}
+    <ul>
+      {% for version in versions %}
+        <li><a href="/relatorios/{{ ficha }}/versoes/{{ version.revisao }}/pdf">Baixar PDF · Revisão {{ version.revisao }}</a>
+          · {{ version.aprovado_em.astimezone(zone).strftime("%d/%m/%Y %H:%M") }}</li>
+      {% endfor %}
+    </ul>
+    {% else %}<p>Nenhuma versão aprovada.</p>{% endif %}
+  </section>
+</main>
+{% endblock %}
+

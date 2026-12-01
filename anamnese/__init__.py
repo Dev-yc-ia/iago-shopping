@@ -1,0 +1,1 @@
+"""Anamnese TB — demonstração temporária."""

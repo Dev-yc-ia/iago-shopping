@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block header %}
+<nav class="private-nav" aria-label="Área profissional">
+  <a href="/relatorios"{% if area == 'reports' %} aria-current="page"{% endif %}>Relatórios</a>
+  <a href="/acompanhamento"{% if area == 'follow' %} aria-current="page"{% endif %}>Acompanhamento</a>
+  <form action="/logout" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <button type="submit">Sair</button>
+  </form>
+</nav>
+{% endblock %}
+{% block content %}
+<main class="shell inner">
+  <h1>{{ title }}</h1>
+  {% if area == "reports" %}
+  <h2>Anamneses recebidas</h2>
+  <form method="post" action="/relatorios/busca" class="report-inline">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>Buscar pelo nome <input name="busca" maxlength="150" value="{{ busca }}"></label>
+    <button class="secondary">Buscar</button>
+  </form>
+  {% if receipts %}
+  <div class="receipts">
+    <table aria-label="Anamneses recebidas">
+      <thead><tr><th scope="col">Nome</th><th scope="col">Recebida em</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+      {% for receipt in receipts %}
+        <tr>
+          <td><a href="/relatorios/{{ receipt.id }}">{{ receipt.nome }}</a></td>
+          <td><time datetime="{{ receipt.local_time.isoformat() }}">{{ receipt.local_time.strftime("%d/%m/%Y %H:%M") }}</time></td>
+          <td>{{ {"recebida": "Recebida", "em_revisao": "Em revisão", "aprovada": "Aprovada"}.get(receipt.status, receipt.status) }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p>Nenhuma anamnese recebida.</p>
+  {% endif %}
+  {% else %}
+  <p>{{ message }}</p>
+  {% endif %}
+</main>
+{% endblock %}

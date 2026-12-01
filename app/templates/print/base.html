@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
+<title>{% block title %}{% endblock %} | Thiago Bustamante</title>
+<style>{{ css | safe }}</style>
+<body>
+<header class="masthead">
+  <img src="data:image/png;base64,{{ logo }}" alt="Thiago Bustamante Personal">
+  {% if draft %}<span class="badge">RASCUNHO</span>{% endif %}
+</header>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>
+
