@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="MDS SKATEBOARD — confira produtos, medidas e disponibilidade na loja.">
+  <title>Pedidos | MDS SKATEBOARD</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="orders">
+  <div class="app-shell">
+    <header class="app-header">
+      <a class="brand-mark" href="/" aria-label="MDS SKATEBOARD">
+        <img src="/assets/logos/Logo_IAGO_completa_branca.png" alt="MDS SKATEBOARD" class="brand-logo">
+      </a>
+
+      <nav class="top-nav" aria-label="Navegação principal">
+        <a href="/catalogo/">Catálogo</a>
+        <a href="/login/">Login</a>
+        <a href="/admin/" hidden>Admin</a>
+      </nav>
+    </header>
+
+    <main class="page-main">
+      <section class="section-head">
+        <div>
+          <span class="eyebrow">Pedidos</span>
+          <h1>Meus pedidos</h1>
+        </div>
+        <p data-orders-summary>Carregando pedidos.</p>
+      </section>
+
+      <section class="orders-list" data-orders-list></section>
+    </main>
+    <footer class="app-footer">powered by IAGO</footer>
+  </div>
+
+  <script type="module" src="/core/app.js"></script>
+</body>
+</html>

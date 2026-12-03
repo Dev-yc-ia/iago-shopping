@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="MDS SKATEBOARD — confira produtos, medidas e disponibilidade na loja.">
+  <title>Nova senha | MDS SKATEBOARD</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="password-update">
+  <div class="app-shell">
+    <header class="app-header">
+      <a class="brand-mark" href="/" aria-label="MDS SKATEBOARD">
+        <img src="/assets/logos/Logo_IAGO_completa_branca.png" alt="MDS SKATEBOARD" class="brand-logo">
+      </a>
+
+      <nav class="top-nav" aria-label="Navegação principal">
+        <a href="/login/">Login</a>
+        <a href="/catalogo/">Catálogo</a>
+        <a href="/admin/" hidden>Admin</a>
+      </nav>
+    </header>
+
+    <main class="auth-main">
+      <section class="auth-panel onboarding-card" aria-label="Definição de nova senha MDS SKATEBOARD">
+        <div>
+          <h1 class="auth-heading">Nova senha</h1>
+          <p>Defina uma senha segura para voltar à MDS SKATEBOARD.</p>
+        </div>
+
+        <form class="auth-form" id="password-update-form">
+          <label for="new-password">Nova senha</label>
+          <input id="new-password" name="password" type="password" autocomplete="new-password" placeholder="nova senha" required>
+
+          <label for="confirm-password">Confirmar nova senha</label>
+          <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" placeholder="confirme a nova senha" required>
+
+          <button class="button primary" type="submit">Alterar senha</button>
+          <a class="button secondary" href="/login/">Voltar ao login</a>
+        </form>
+
+        <p class="extension-note" id="password-update-message" role="status" hidden></p>
+      </section>
+    </main>
+    <footer class="app-footer">powered by IAGO</footer>
+  </div>
+
+  <script type="module" src="/core/app.js"></script>
+</body>
+</html>
